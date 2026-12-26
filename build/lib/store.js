@@ -31,14 +31,19 @@ class Store {
     this.password = password;
     this.instance = instance;
     this.consumptionFactor = consumptionFactor;
-    this.apiLevel = apiLevel != null ? apiLevel : this.apiLevel;
-    this.useDeviceMac = useDeviceMac != null ? useDeviceMac : this.useDeviceMac;
+    this.apiLevel = apiLevel ?? this.apiLevel;
+    this.useDeviceMac = useDeviceMac ?? this.useDeviceMac;
     if (useDeviceMac) {
-      this.device = deviceMac != null ? deviceMac : this.device;
+      this.device = deviceMac ?? this.device;
     }
     this.setupEndpoints();
     this.logger = new import_loggingController.Logger(this.adapter);
   }
+  adapter;
+  username;
+  password;
+  instance;
+  consumptionFactor;
   static modes = [-1, 0, 1, 2];
   apiLevel = 3;
   useDeviceMac = false;
@@ -59,8 +64,7 @@ class Store {
     return `midas-aquatemp.${this.instance}`;
   }
   async resetOnError() {
-    var _a;
-    (_a = this.tokenManager) == null ? void 0 : _a.resetToken();
+    this.tokenManager?.resetToken();
     this.device = "";
     this.isOnline = false;
     await this.saveValue("info.connection", false);
@@ -86,7 +90,7 @@ class Store {
     return Store.modes.includes(curr);
   }
   async saveValue(key, value) {
-    await this.adapter.setState(this.getStateIdByKey(key), value != null ? value : null, true);
+    await this.adapter.setState(this.getStateIdByKey(key), value ?? null, true);
   }
   getStateIdByKey(key) {
     return `${this.getDpRoot()}.${key}`;

@@ -67,7 +67,6 @@ class MidasAquatemp extends utils.Adapter {
     return MidasAquatemp.instance;
   }
   async onReady() {
-    var _a;
     await this.setState("info.connection", false, true);
     const instanceNumber = this.instance;
     if (!(0, import_types.isInstanceNumber)(instanceNumber)) {
@@ -115,7 +114,7 @@ class MidasAquatemp extends utils.Adapter {
     const deviceController = new import_deviceController.DeviceController(this.store, tokenManager, apiClient);
     try {
       tokenManager.setDeviceController(deviceController);
-      const currentMode = parseInt(String((_a = await this.getStateAsync(this.modeId)) == null ? void 0 : _a.val));
+      const currentMode = parseInt(String((await this.getStateAsync(this.modeId))?.val));
       if (this.store.isValidMode(currentMode)) {
         this.store.setMode(currentMode);
       }

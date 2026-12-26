@@ -31,6 +31,10 @@ class DeviceController {
     this.apiClient = apiClient;
     this.apiType = apiType;
   }
+  store;
+  tokenManager;
+  apiClient;
+  apiType;
   async updateDeviceStatus() {
     const res = this.getTokenAndDevice();
     if (!res) {
@@ -69,15 +73,12 @@ class DeviceController {
     return this.store.apiLevel < 3;
   }
   isOnline(data) {
-    var _a, _b;
-    return (this.isApiLevelLessThan3() ? (_a = data.object_result) == null ? void 0 : _a.status : (_b = data.objectResult) == null ? void 0 : _b.status) === "ONLINE";
+    return (this.isApiLevelLessThan3() ? data.object_result?.status : data.objectResult?.status) === "ONLINE";
   }
   isFault(data) {
-    var _a, _b, _c, _d;
-    return !!(this.isApiLevelLessThan3() ? (_a = data.object_result) == null ? void 0 : _a.is_fault : (_d = (_b = data.objectResult) == null ? void 0 : _b.is_fault) != null ? _d : (_c = data.objectResult) == null ? void 0 : _c.isFault);
+    return !!(this.isApiLevelLessThan3() ? data.object_result?.is_fault : data.objectResult?.is_fault ?? data.objectResult?.isFault);
   }
   async updateDeviceDetails() {
-    var _a, _b, _c;
     const { product, device, logger } = this.store;
     const token = this.tokenManager.getValidTokenOrNull();
     if (!token || !device) {
@@ -93,7 +94,7 @@ class DeviceController {
         token
       );
       logger.debug(`Device details response: ${JSON.stringify(data)}`);
-      const responseValue = (_a = data.object_result) != null ? _a : data.objectResult;
+      const responseValue = data.object_result ?? data.objectResult;
       if (!responseValue || responseValue.length === 0) {
         return;
       }
@@ -112,7 +113,7 @@ class DeviceController {
       const tempSetValueByMode = mode ? (0, import_utils.findCodeVal)(responseValue, modes[parseInt(mode)]) : null;
       await this.store.saveValue(
         "tempSet",
-        (_c = (_b = this.getTempSetOverride(product, responseValue)) != null ? _b : tempSetValueByMode ? parseFloat(tempSetValueByMode) : null) != null ? _c : tempSetValue ? parseFloat(tempSetValue) : null
+        this.getTempSetOverride(product, responseValue) ?? (tempSetValueByMode ? parseFloat(tempSetValueByMode) : null) ?? (tempSetValue ? parseFloat(tempSetValue) : null)
       );
       await this.saveSensors(responseValue);
       await this.store.saveValue("silent", (0, import_utils.findCodeVal)(responseValue, "Manual-mute") === "1");
@@ -134,7 +135,6 @@ class DeviceController {
     return void 0;
   }
   async fetchDevice() {
-    var _a, _b;
     const { logger } = this.store;
     const token = this.tokenManager.getValidTokenOrNull();
     if (!token) {
@@ -171,7 +171,7 @@ class DeviceController {
         this.apiType = null;
         await this.store.resetDeviceOnly();
         logger.error(
-          `No device code found in API response. Check that the device is registered under this account and the product ID is in the supported list. Response: ${JSON.stringify((_a = data == null ? void 0 : data.object_result) != null ? _a : data == null ? void 0 : data.objectResult)}`
+          `No device code found in API response. Check that the device is registered under this account and the product ID is in the supported list. Response: ${JSON.stringify(data?.object_result ?? data?.objectResult)}`
         );
         return;
       }
@@ -198,22 +198,19 @@ class DeviceController {
         throw error;
       }
       throw new import_apiClient.ResetError(
-        `fetchDevice failed (possible account conflict \u2014 check if the account is used elsewhere): ${(_b = error == null ? void 0 : error.message) != null ? _b : String(error)}`,
+        `fetchDevice failed (possible account conflict \u2014 check if the account is used elsewhere): ${error?.message ?? String(error)}`,
         { cause: error, sendToSentry: !(error instanceof import_apiClient.ApiError) }
       );
     }
   }
   getProductId(data) {
-    var _a, _b, _c, _d, _e;
-    return (_e = (_b = (_a = data.object_result) == null ? void 0 : _a[0]) == null ? void 0 : _b.product_id) != null ? _e : (_d = (_c = data.objectResult) == null ? void 0 : _c[0]) == null ? void 0 : _d.productId;
+    return data.object_result?.[0]?.product_id ?? data.objectResult?.[0]?.productId;
   }
   getDeviceCode(data) {
-    var _a, _b, _c, _d;
-    return ((_b = (_a = data == null ? void 0 : data.object_result) == null ? void 0 : _a[0]) == null ? void 0 : _b.device_code) || ((_d = (_c = data == null ? void 0 : data.objectResult) == null ? void 0 : _c[0]) == null ? void 0 : _d.deviceCode);
+    return data?.object_result?.[0]?.device_code || data?.objectResult?.[0]?.deviceCode;
   }
   isDeviceStatusOnline(data) {
-    var _a, _b, _c, _d, _e;
-    return ((_e = (_b = (_a = data.object_result) == null ? void 0 : _a[0]) == null ? void 0 : _b.device_status) != null ? _e : (_d = (_c = data.objectResult) == null ? void 0 : _c[0]) == null ? void 0 : _d.deviceStatus) === "ONLINE";
+    return (data.object_result?.[0]?.device_status ?? data.objectResult?.[0]?.deviceStatus) === "ONLINE";
   }
   async updateDevicePower(mode) {
     const { logger } = this.store;
@@ -246,11 +243,11 @@ class DeviceController {
     }
     const sTemperature = numericTemperature.toString().replace(",", ".");
     const result = await adapter.getStateAsync(this.store.getStateIdByKey("mode"));
-    if (!(0, import_utils.isDefined)(result == null ? void 0 : result.val)) {
-      logger.warn(`Skipping temperature update: current mode is invalid (${result == null ? void 0 : result.val})`);
+    if (!(0, import_utils.isDefined)(result?.val)) {
+      logger.warn(`Skipping temperature update: current mode is invalid (${result?.val})`);
       return;
     }
-    if (String(result == null ? void 0 : result.val) === "-1") {
+    if (String(result?.val) === "-1") {
       logger.debug("Skipping temperature update: device is off (mode -1)");
       return;
     }
@@ -331,7 +328,6 @@ class DeviceController {
     await this.saveNumberIfValid(key, int ? (0, import_utils.toInt)(val) : (0, import_utils.toFloat)(val));
   }
   async updateDeviceErrorMsg() {
-    var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m, _n, _o, _p;
     const { apiLevel, cloudURL, logger } = this.store;
     const res = this.getTokenAndDevice();
     if (!res) {
@@ -351,15 +347,15 @@ class DeviceController {
       await this.store.saveValue("error", true);
       await this.store.saveValue(
         "errorMessage",
-        (_f = (_e = (_b = (_a = data.objectResult) == null ? void 0 : _a[0]) == null ? void 0 : _b.description) != null ? _e : (_d = (_c = data.object_result) == null ? void 0 : _c[0]) == null ? void 0 : _d.description) != null ? _f : ""
+        data.objectResult?.[0]?.description ?? data.object_result?.[0]?.description ?? ""
       );
       await this.store.saveValue(
         "errorCode",
-        (_k = (_h = (_g = data.objectResult) == null ? void 0 : _g[0]) == null ? void 0 : _h.faultCode) != null ? _k : (_j = (_i = data.object_result) == null ? void 0 : _i[0]) == null ? void 0 : _j.fault_code
+        data.objectResult?.[0]?.faultCode ?? data.object_result?.[0]?.fault_code
       );
       await this.store.saveValue(
         "errorLevel",
-        (_p = (_m = (_l = data.objectResult) == null ? void 0 : _l[0]) == null ? void 0 : _m.errorLevel) != null ? _p : (_o = (_n = data.object_result) == null ? void 0 : _n[0]) == null ? void 0 : _o.error_level
+        data.objectResult?.[0]?.errorLevel ?? data.object_result?.[0]?.error_level
       );
     } catch (error) {
       throw new import_apiClient.ResetError("UpdateDeviceErrorMsg", { cause: error, sendToSentry: !(error instanceof import_apiClient.ApiError) });

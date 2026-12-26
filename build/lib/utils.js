@@ -29,7 +29,7 @@ __export(utils_exports, {
 });
 module.exports = __toCommonJS(utils_exports);
 const isDefined = (value) => value !== void 0 && value !== null;
-const isStateValue = (state) => isDefined(state) && isDefined(state == null ? void 0 : state.val);
+const isStateValue = (state) => isDefined(state) && isDefined(state?.val);
 const toFloat = (value) => {
   if (value === "" || !isDefined(value)) {
     return NaN;
@@ -43,8 +43,7 @@ const toInt = (value) => {
   return parseInt(String(value), 10);
 };
 function findCodeVal(result, code) {
-  var _a;
-  return (_a = result.find((item) => item.code === code)) == null ? void 0 : _a.value;
+  return result.find((item) => item.code === code)?.value;
 }
 function resolveOnOffMode(stateVal, storedMode) {
   if (!stateVal) {
@@ -57,9 +56,8 @@ function isRelevantStateId(id, knownIds, device) {
   return knownIds.includes(id) && !!device;
 }
 function findValByCodeArray(result, codes) {
-  var _a;
   for (const code of codes) {
-    const value = (_a = result.find((item) => item.code === code)) == null ? void 0 : _a.value;
+    const value = result.find((item) => item.code === code)?.value;
     if (!isDefined(value) || value === "") {
       continue;
     }

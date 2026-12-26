@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["../../src/lib/valueObject.ts"],
+  "sourcesContent": ["import { createHash } from 'node:crypto';\n\nexport class Password {\n    readonly #hashed: string;\n    private constructor(hashed: string) {\n        this.#hashed = hashed;\n    }\n\n    public static create(value: unknown): Password | undefined {\n        if (typeof value !== 'string' || value === '') {\n            return undefined;\n        }\n        return new Password(createHash('md5').update(value).digest('hex'));\n    }\n\n    public get hashed(): string {\n        return this.#hashed;\n    }\n}\n"],
+  "mappings": ";;;;;;;;;;;;;;;;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA,yBAA2B;AAEpB,MAAM,SAAS;AAAA,EACT;AAAA,EACD,YAAY,QAAgB;AAChC,SAAK,UAAU;AAAA,EACnB;AAAA,EAEA,OAAc,OAAO,OAAsC;AACvD,QAAI,OAAO,UAAU,YAAY,UAAU,IAAI;AAC3C,aAAO;AAAA,IACX;AACA,WAAO,IAAI,aAAS,+BAAW,KAAK,EAAE,OAAO,KAAK,EAAE,OAAO,KAAK,CAAC;AAAA,EACrE;AAAA,EAEA,IAAW,SAAiB;AACxB,WAAO,KAAK;AAAA,EAChB;AACJ;",
+  "names": []
+}
