@@ -1,4 +1,8 @@
 # Older changes
+## 1.3.1 (2026-06-15)
+
+- FIX: Object Structure Check
+
 ## 1.3.0 (2026-06-15)
 
 - FIX: Compatibility with the updated Linked-Go cloud API (API level 3 with new endpoint paths and camelCase parameters)

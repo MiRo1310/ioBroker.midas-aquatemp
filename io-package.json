@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "midas-aquatemp",
-    "version": "1.3.5",
+    "version": "1.3.6",
     "news": {
+      "1.3.6": {
+        "en": "FEAT: #185 Add state `unreachable` (role `indicator.maintenance.unreach`), the inverse of `online`, so that type-detector recognizes the online/offline status",
+        "de": "FEAT: #185 Füge den Status `unerreichbar` hinzu (Rolle `indicator.maintenance.unreach`), das Gegenteil von `online`, sodass der Typdetektor den Online-/Offline-Status erkennt",
+        "ru": "FEAT: #185 Добавьте состояние «недоступно» (роль `indicator.maintenance.unreach`), обратное состоянию «онлайн», чтобы детектор типов распознавал статус онлайн/офлайн",
+        "pt": "FEAT: #185 Adicione o estado `unreachable` (role `indicator.maintenance.unreach`), o inverso de `online`, para que o detector reconheça o status online/offline",
+        "nl": "FEAT: #185 Voeg de status `unreachable` toe (rol `indicator.maintenance.unreach`), het omgekeerde van `online`, zodat de typedetector de online/offline-status herkent",
+        "fr": "FEAT : #185 Ajoutez l'état « unreachable » (role « indicator.maintenance.unreach »), l'inverse de « en ligne », afin que le détecteur de type reconnaisse le statut en ligne/hors ligne",
+        "it": "FEAT: #185 Aggiungi lo stato `unreachable` (ruolo `indicator.maintenance.unreach`), l'inverso di `online`, in modo che il rilevatore riconosca lo stato online/offline",
+        "es": "HAZAÑA: #185 Añada el estado «inalcanzable» (rol `indicator.maintenance.unreach`), el inverso de «en línea», para que el detector de tipos reconozca el estado en línea/fuera de línea",
+        "pl": "FEAT: #185 Dodaj stan `unreachable` (role `indicator.mainance.unreach`), odwrotny od `online`, tak aby detektor typu rozpoznał stan online/offline",
+        "uk": "FEAT: #185 Додайте стан `unreachable` (роль `indicator.maintenance ance.unreach`), зворотне значення `online`, щоб детектор типів розпізнавав стан онлайн/офлайн",
+        "zh-cn": "FEAT: #185 添加状态 `unreachable`（角色 `indicator.maintenance.unreach`），与 “在线” 相反，这样类型检测器就能识别在线/离线状态"
+      },
       "1.3.5": {
         "en": "FIX: Detected issues by repository checker\nFIX: #163 Add faktor input for power consumption calculation (default: 1.0)",
         "de": "FIX: Repository-Checker hat Probleme erkannt\nFIX: #163 Faktor zur Stromverbrauchsberechnung hinzufügen (Standard: 1,0)",
@@ -80,19 +93,6 @@
         "pl": "FIX: Zgodność z zaktualizowanym API chmury Linked-Go (poziom API 3 z nowymi ścieżkami punktów końcowych i parametrami camelCase)\nFIX: Wykrywanie urządzeń teraz próbuje obu formatów payload deviceList (domyślnego i starszego), aby urządzenia były znajdowane niezależnie od zachowania API\nFIX: Liczne problemy z kontrolą i odpytywaniem zostały naprawione (tryb, tryb cichy, ustawiona temperatura, wykrywanie usterek)\nFIX: Kody protokołów specyficzne dla produktu dla Poolsana i innych urządzeń\nFIX: Walidacja certyfikatu TLS domyślnie włączona; opcjonalny tryb niezabezpieczony poprzez konfigurację adaptera lub zmienną środowiskową\nFIX: Nieprawidłowe lub brakujące wartości czujników nie są już zapisywane jako NaN\nFEAT: Dodano stan online — boolowski punkt danych wskazujący, czy urządzenie jest aktualnie dostępne przez API chmury\nCHORE: Aktualizacja zależności",
         "uk": "FIX: Сумісність з оновленим хмарним API Linked-Go (рівень API 3 з новими шляхами кінцевих точок та параметрами camelCase)\nFIX: Виявлення пристроїв тепер пробує обидва формати payload deviceList (стандартний та застарілий), щоб пристрої знаходилися незалежно від поведінки API\nFIX: Виправлено численні проблеми управління та опитування (режим, тихий режим, задана температура, виявлення несправностей)\nFIX: Специфічні для продукту коди протоколів для Poolsana та інших пристроїв\nFIX: Перевірку TLS-сертифікату включено за замовчуванням; необов'язковий небезпечний режим через конфігурацію адаптера або змінну середовища\nFIX: Недійсні або відсутні значення датчиків більше не записуються як NaN\nFEAT: Додано онлайн-стан — логічна точка даних, що вказує, чи доступний пристрій через хмарний API\nCHORE: Оновлення залежностей",
         "zh-cn": "FIX: 与更新后的 Linked-Go 云 API 兼容（API 级别 3，具有新的端点路径和 camelCase 参数）\nFIX: 设备发现现在会尝试两种 deviceList payload 格式（默认和旧版），确保无论 API 行为如何都能找到设备\nFIX: 修复了大量控制和轮询问题（模式、静音模式、设定温度、故障检测）\nFIX: 针对 Poolsana 和其他设备的特定产品协议代码\nFIX: 默认启用 TLS 证书验证；可通过适配器配置或环境变量选择不安全模式\nFIX: 无效或缺失的传感器值不再写入为 NaN\nFEAT: 添加在线状态 — 布尔数据点，指示设备当前是否可通过云 API 访问\nCHORE: 更新依赖项"
-      },
-      "1.2.5": {
-        "en": "Add size attributes to jsonConfig\nMinimal admin version: 7.4.10\nBreaking change: minimal supported node.js version is 20.x",
-        "de": "Größe Attribute zu jsonConfig hinzufügen\nMinimal Admin-Version: ANHANG\nBreaking change: minimal unterstützt node.js version is 20.x",
-        "ru": "Добавить атрибуты размера в jsonConfig\nМинимальная версия admin: 7.4.10\nИзменения: минимальная поддержка node.js версии 20.x",
-        "pt": "Adicionar atributos de tamanho ao jsonConfig\nVersão mínima do administrador: 7.4.10\nQuebrar a alteração: versão mínima suportada do nodo.js é 20.x",
-        "nl": "Attributen voor grootte toevoegen aan jsonConfig\nMinimale admin versie: 7,4.10\nBreaking change: minimale ondersteunde node.js versie is 20.x",
-        "fr": "Ajouter des attributs de taille à jsonConfig\nVersion administrative minimale : 7.4.10\nBreaking change: la version minimale prise en charge node.js est 20.x",
-        "it": "Aggiungi attributi di dimensione a jsonConfig\nVersione Minimal admin: 7.4.10\nCambiamento di rottura: versione node.js supportata minima è 20.x",
-        "es": "Añadir atributos de tamaño a jsonConfig\nVersión de administración mínima: 7.4.10\nCambio de ruptura: la versión mínima de node.js es 20.x",
-        "pl": "Dodaj atrybuty rozmiaru do jsonConfig\nMinimalna wersja administratora: 7.4.10\nZmiana łamania: minimalna obsługiwana wersja node.js to 20.x",
-        "uk": "Додати атрибути розмірів в jsonConfig\nМінімальна версія адміністратора: 7.4.10 Р\nЗміна розривів: мінімальний підтриманий вузол.js версія 20.x",
-        "zh-cn": "添加大小属性到 jsonConfig\n最小管理员版本 : 7.4.10 (中文(简体) )\n中断更改:最小支持的节点.js版本为20x"
       }
     },
     "titleLang": {

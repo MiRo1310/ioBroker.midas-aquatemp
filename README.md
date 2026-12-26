@@ -65,7 +65,7 @@ If you have problems, contact us.
 	Placeholder for the next version (at the beginning of the line):
 	### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 1.3.6 (2026-12-26)
 
 - FEAT: #185 Add state `unreachable` (role `indicator.maintenance.unreach`), the inverse of `online`, so that type-detector recognizes the online/offline status
 
@@ -88,10 +88,6 @@ If you have problems, contact us.
 ### 1.3.2 (2026-07-05)
 
 - FIX: Code style and linting issues
-
-### 1.3.1 (2026-06-15)
-
-- FIX: Object Structure Check
 
 [Older changelogs can be found there](CHANGELOG_OLD.md)
 
