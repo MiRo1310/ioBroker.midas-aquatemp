@@ -27,6 +27,9 @@ class ConsecutiveErrorTracker {
     this.adapter = adapter;
     this.acceptedErrors = acceptedErrors;
   }
+  cb;
+  adapter;
+  acceptedErrors;
   errors = [];
   async addError(e) {
     this.errors.push(e);

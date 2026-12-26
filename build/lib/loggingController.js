@@ -26,6 +26,7 @@ class Logger {
   constructor(adapter) {
     this.adapter = adapter;
   }
+  adapter;
   error(msg) {
     this.adapter.log.error(msg);
   }
@@ -48,24 +49,22 @@ class Logger {
     return true;
   }
   errorHandler(title, e, useSentry = true) {
-    var _a, _b;
     if (useSentry && this.shouldSendToSentry(e)) {
       this.sendToSentry(e);
     }
     this.adapter.log.error(title);
     this.error(`Error message: ${e.message}`);
     this.error(`Error stack: ${e.stack}`);
-    if (e == null ? void 0 : e.response) {
-      this.error(`Server response: ${(_a = e == null ? void 0 : e.response) == null ? void 0 : _a.status}`);
-      this.error(`Server status: ${(_b = e == null ? void 0 : e.response) == null ? void 0 : _b.statusText}`);
+    if (e?.response) {
+      this.error(`Server response: ${e?.response?.status}`);
+      this.error(`Server status: ${e?.response?.statusText}`);
     }
   }
   sendToSentry(e) {
-    var _a;
     if (this.adapter.supportsFeature && this.adapter.supportsFeature("PLUGINS")) {
       const sentryInstance = this.adapter.getPluginInstance("sentry");
       if (sentryInstance) {
-        (_a = sentryInstance.getSentryObject()) == null ? void 0 : _a.captureException(e);
+        sentryInstance.getSentryObject()?.captureException(e);
       }
     }
   }

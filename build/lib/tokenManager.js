@@ -34,6 +34,8 @@ class TokenManager {
       this.store.adapter
     );
   }
+  store;
+  apiClient;
   token = null;
   deviceController;
   errorHandler;
@@ -51,12 +53,11 @@ class TokenManager {
     }
   }
   async fetchToken() {
-    var _a, _b, _c, _d;
     const { logger } = this.store;
     logger.debug("Requesting new authentication token");
     const { sUrl, options } = this.store.getOptionsAndSUrl();
     const data = await this.apiClient.request(sUrl, options);
-    const token = (_d = (_c = (_a = data == null ? void 0 : data.object_result) == null ? void 0 : _a["x-token"]) != null ? _c : (_b = data == null ? void 0 : data.objectResult) == null ? void 0 : _b["x-token"]) != null ? _d : null;
+    const token = data?.object_result?.["x-token"] ?? data?.objectResult?.["x-token"] ?? null;
     this.token = token;
     if (token) {
       logger.info("Authentication successful");

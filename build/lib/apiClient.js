@@ -41,20 +41,21 @@ class ApiError extends Error {
     this.errorCode = errorCode;
     this.name = "ApiError";
   }
+  errorCode;
 }
 class ResetError extends Error {
   sendToSentry;
   constructor(message, options) {
-    var _a;
     super(message, options);
     this.name = "ResetError";
-    this.sendToSentry = (_a = options == null ? void 0 : options.sendToSentry) != null ? _a : true;
+    this.sendToSentry = options?.sendToSentry ?? true;
   }
 }
 class ApiClient {
   constructor(store) {
     this.store = store;
   }
+  store;
   static insecureHttpsAgent = new import_node_https.default.Agent({ rejectUnauthorized: false });
   static DEFAULT_TIMEOUT = 10 * 1e3;
   insecureTlsWarningShown = false;
@@ -74,7 +75,6 @@ class ApiClient {
     return ApiClient.insecureHttpsAgent;
   }
   async request(url, data, token) {
-    var _a, _b, _c, _d;
     const tokenHeader = token ? { "x-token": token } : {};
     const result = await import_axios.default.post(url, data, {
       headers: {
@@ -90,11 +90,11 @@ class ApiClient {
     if (!result.data) {
       throw new Error("No response returned");
     }
-    if (!ApiClient.isApiSuccess((_a = result.data) == null ? void 0 : _a.error_code)) {
+    if (!ApiClient.isApiSuccess(result.data?.error_code)) {
       this.store.adapter.log.warn(
-        `API error ${(_b = result.data) == null ? void 0 : _b.error_code} for ${url}: ${JSON.stringify(result.data)}`
+        `API error ${result.data?.error_code} for ${url}: ${JSON.stringify(result.data)}`
       );
-      throw new ApiError((_d = (_c = result.data) == null ? void 0 : _c.error_code) != null ? _d : "unknown", url);
+      throw new ApiError(result.data?.error_code ?? "unknown", url);
     }
     return result.data;
   }
