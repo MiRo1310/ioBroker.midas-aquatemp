@@ -80,6 +80,25 @@ export const createObjects = async (store: Store): Promise<void> => {
             role: 'indicator.reachable',
         },
         {
+            id: store.getStateIdByKey('unreachable'),
+            name: {
+                en: 'Unreachable',
+                de: 'Nicht erreichbar',
+                ru: 'Недоступно',
+                pt: 'Inacessível',
+                nl: 'Onbereikbaar',
+                fr: 'Injoignable',
+                it: 'Non raggiungibile',
+                es: 'Inaccesible',
+                pl: 'Nieosiągalny',
+                uk: 'Недоступно',
+                'zh-cn': '无法访问',
+            },
+            ...booleanState,
+            role: 'indicator.maintenance.unreach',
+            def: true,
+        },
+        {
             id: store.getStateIdByKey('consumption'),
             name: {
                 en: 'Power consumption',

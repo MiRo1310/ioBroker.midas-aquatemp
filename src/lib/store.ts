@@ -11,6 +11,7 @@ export type StateKey =
     | 'mode'
     | 'info.connection'
     | 'online'
+    | 'unreachable'
     | 'errorLevel'
     | 'errorCode'
     | 'errorMessage'
@@ -76,19 +77,27 @@ export class Store {
         return `midas-aquatemp.${this.instance}`;
     }
 
+    /**
+     * Single place that writes the reachability states, so that `unreachable` is always the inverse of `online`.
+     *
+     * @param isOnline Whether the device is reachable via the cloud API
+     */
+    public async saveOnlineState(isOnline: boolean): Promise<void> {
+        this.isOnline = isOnline;
+        await this.saveValue('info.connection', isOnline);
+        await this.saveValue('online', isOnline);
+        await this.saveValue('unreachable', !isOnline);
+    }
+
     public async resetOnError(): Promise<void> {
         this.tokenManager?.resetToken();
         this.device = '';
-        this.isOnline = false;
-        await this.saveValue('info.connection', false);
-        await this.saveValue('online', false);
+        await this.saveOnlineState(false);
     }
 
     public async resetDeviceOnly(): Promise<void> {
         this.device = '';
-        this.isOnline = false;
-        await this.saveValue('info.connection', false);
-        await this.saveValue('online', false);
+        await this.saveOnlineState(false);
     }
 
     public async resetAndHandleErrorWithSentry(title: string, e: any): Promise<void> {

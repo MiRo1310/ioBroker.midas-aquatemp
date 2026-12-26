@@ -100,6 +100,25 @@ const createObjects = async (store) => {
       role: "indicator.reachable"
     },
     {
+      id: store.getStateIdByKey("unreachable"),
+      name: {
+        en: "Unreachable",
+        de: "Nicht erreichbar",
+        ru: "\u041D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u043E",
+        pt: "Inacess\xEDvel",
+        nl: "Onbereikbaar",
+        fr: "Injoignable",
+        it: "Non raggiungibile",
+        es: "Inaccesible",
+        pl: "Nieosi\u0105galny",
+        uk: "\u041D\u0435\u0434\u043E\u0441\u0442\u0443\u043F\u043D\u043E",
+        "zh-cn": "\u65E0\u6CD5\u8BBF\u95EE"
+      },
+      ...booleanState,
+      role: "indicator.maintenance.unreach",
+      def: true
+    },
+    {
       id: store.getStateIdByKey("consumption"),
       name: {
         en: "Power consumption",

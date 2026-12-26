@@ -49,9 +49,7 @@ class DeviceController {
     );
     this.store.logger.debug(`Device status response: ${JSON.stringify(data)}`);
     const isOnline = this.isOnline(data);
-    this.store.isOnline = isOnline;
-    await this.store.saveValue("info.connection", isOnline);
-    await this.store.saveValue("online", isOnline);
+    await this.store.saveOnlineState(isOnline);
     if (!isOnline) {
       this.store.logger.warn("Device is offline");
       return;
@@ -119,8 +117,7 @@ class DeviceController {
       await this.store.saveValue("silent", (0, import_utils.findCodeVal)(responseValue, "Manual-mute") === "1");
       await this.store.saveValue("state", powerOn);
       await this.store.saveValue("mode", powerOn && mode ? parseInt(mode) : -1);
-      await this.store.saveValue("info.connection", true);
-      await this.store.saveValue("online", true);
+      await this.store.saveOnlineState(true);
     } catch (error) {
       throw new import_apiClient.ResetError("Error updateDeviceDetails", {
         cause: error,
@@ -179,7 +176,6 @@ class DeviceController {
       const productId = this.getProductId(data);
       this.store.product = productId;
       const isOnline = this.isDeviceStatusOnline(data);
-      this.store.isOnline = isOnline;
       logger.info(`Device found: ${deviceCode} (product: ${productId}, online: ${isOnline})`);
       await this.store.saveValue("DeviceCode", deviceCode);
       await this.store.saveValue("ProductCode", productId);
@@ -188,8 +184,7 @@ class DeviceController {
         await this.store.resetOnError();
         return;
       }
-      await this.store.saveValue("info.connection", true);
-      await this.store.saveValue("online", true);
+      await this.store.saveOnlineState(true);
       if (deviceCode != "" && productId) {
         await this.updateDeviceStatus();
       }

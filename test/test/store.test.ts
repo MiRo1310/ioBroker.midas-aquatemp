@@ -150,6 +150,8 @@ describe('Store', () => {
             expect(storeV3.isOnline).to.be.false;
             const online = await adapter.getStateAsync('midas-aquatemp.0.online');
             expect(online?.val).to.be.false;
+            const unreachable = await adapter.getStateAsync('midas-aquatemp.0.unreachable');
+            expect(unreachable?.val).to.be.true;
         });
     });
 
@@ -181,7 +183,24 @@ describe('Store', () => {
             expect(storeV3.isOnline).to.be.false;
             const online = await adapter.getStateAsync('midas-aquatemp.0.online');
             expect(online?.val).to.be.false;
+            const unreachable = await adapter.getStateAsync('midas-aquatemp.0.unreachable');
+            expect(unreachable?.val).to.be.true;
         });
+    });
+
+    describe('saveOnlineState', () => {
+        for (const isOnline of [true, false]) {
+            it(`writes unreachable as the inverse of online (online=${isOnline})`, async () => {
+                await store.saveOnlineState(isOnline);
+
+                const val = async (key: string): Promise<unknown> =>
+                    (await adapter.getStateAsync(`midas-aquatemp.0.${key}`))?.val;
+                expect(store.isOnline).to.equal(isOnline);
+                expect(await val('info.connection')).to.equal(isOnline);
+                expect(await val('online')).to.equal(isOnline);
+                expect(await val('unreachable')).to.equal(!isOnline);
+            });
+        }
     });
 
     describe('clearStateValues', () => {
