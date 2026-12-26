@@ -63,18 +63,25 @@ class Store {
   getDpRoot() {
     return `midas-aquatemp.${this.instance}`;
   }
+  /**
+   * Single place that writes the reachability states, so that `unreachable` is always the inverse of `online`.
+   *
+   * @param isOnline Whether the device is reachable via the cloud API
+   */
+  async saveOnlineState(isOnline) {
+    this.isOnline = isOnline;
+    await this.saveValue("info.connection", isOnline);
+    await this.saveValue("online", isOnline);
+    await this.saveValue("unreachable", !isOnline);
+  }
   async resetOnError() {
     this.tokenManager?.resetToken();
     this.device = "";
-    this.isOnline = false;
-    await this.saveValue("info.connection", false);
-    await this.saveValue("online", false);
+    await this.saveOnlineState(false);
   }
   async resetDeviceOnly() {
     this.device = "";
-    this.isOnline = false;
-    await this.saveValue("info.connection", false);
-    await this.saveValue("online", false);
+    await this.saveOnlineState(false);
   }
   async resetAndHandleErrorWithSentry(title, e) {
     await this.resetOnError();
